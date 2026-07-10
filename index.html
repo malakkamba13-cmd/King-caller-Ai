@@ -9,16 +9,16 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --purple:  #7C3AED;
-      --violet:  #A855F7;
-      --pink:    #EC4899;
-      --orange:  #F97316;
-      --yellow:  #FBBF24;
-      --cyan:    #06B6D4;
-      --bg:      #0D0718;
-      --surface: #160D2A;
-      --text:    #F1E8FF;
-      --muted:   #9B89B8;
+      --green-dark:  #14532D;
+      --green:       #16A34A;
+      --green-light: #4ADE80;
+      --yellow:      #FBBF24;
+      --yellow-warm: #F59E0B;
+      --yellow-bright:#FDE047;
+      --bg:          #052E16;
+      --surface:     #0A3D1F;
+      --text:        #F0FDF4;
+      --muted:       #86EFAC;
     }
 
     html { scroll-behavior: smooth; }
@@ -31,18 +31,12 @@
       overflow-x: hidden;
     }
 
-    /* ── BACKGROUND ORBS ── */
-    .orbs {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    }
-    .orb {
-      position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.25;
-    }
-    .orb-1 { width: 600px; height: 600px; background: var(--purple); top: -200px; left: -150px; }
-    .orb-2 { width: 500px; height: 500px; background: var(--pink);   top: 30%;   right: -180px; }
-    .orb-3 { width: 400px; height: 400px; background: var(--cyan);   bottom: 0;  left: 30%; }
+    .orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.3; }
+    .orb-1 { width: 600px; height: 600px; background: var(--green); top: -200px; left: -150px; }
+    .orb-2 { width: 500px; height: 500px; background: var(--yellow); top: 30%; right: -180px; }
+    .orb-3 { width: 400px; height: 400px; background: var(--green-light); bottom: 0; left: 30%; }
 
-    /* ── NAV ── */
     nav {
       position: relative; z-index: 10;
       display: flex; align-items: center; justify-content: space-between;
@@ -52,7 +46,7 @@
     .logo {
       font-family: 'Syne', sans-serif;
       font-size: 1.4rem; font-weight: 800;
-      background: linear-gradient(90deg, var(--violet), var(--pink), var(--orange));
+      background: linear-gradient(90deg, var(--green-light), var(--yellow), var(--yellow-bright));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .nav-badge {
@@ -63,7 +57,6 @@
       text-transform: uppercase;
     }
 
-    /* ── HERO ── */
     .hero {
       position: relative; z-index: 5;
       text-align: center;
@@ -73,9 +66,9 @@
     .hero-eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--cyan);
-      background: rgba(6,182,212,0.1);
-      border: 1px solid rgba(6,182,212,0.3);
+      text-transform: uppercase; color: var(--yellow);
+      background: rgba(251,191,36,0.1);
+      border: 1px solid rgba(251,191,36,0.3);
       border-radius: 20px; padding: 6px 18px; margin-bottom: 28px;
     }
     .hero-eyebrow span { font-size: 1rem; }
@@ -87,7 +80,7 @@
     }
     h1 em {
       font-style: normal;
-      background: linear-gradient(90deg, var(--violet), var(--pink), var(--orange), var(--yellow));
+      background: linear-gradient(90deg, var(--green-light), var(--yellow), var(--yellow-bright));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero-sub {
@@ -96,19 +89,18 @@
     }
     .hero-cta {
       display: inline-block;
-      background: linear-gradient(135deg, var(--purple), var(--pink));
-      color: #fff; text-decoration: none;
-      font-weight: 600; font-size: 1rem;
+      background: linear-gradient(135deg, var(--green), var(--yellow-warm));
+      color: #052E16; text-decoration: none;
+      font-weight: 700; font-size: 1rem;
       padding: 16px 40px; border-radius: 50px;
-      box-shadow: 0 0 40px rgba(168,85,247,0.4);
+      box-shadow: 0 0 40px rgba(74,222,128,0.4);
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .hero-cta:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 60px rgba(236,72,153,0.5);
+      box-shadow: 0 0 60px rgba(251,191,36,0.5);
     }
 
-    /* ── STATS ── */
     .stats {
       position: relative; z-index: 5;
       display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
@@ -125,11 +117,10 @@
       font-size: 1.8rem; font-weight: 800;
     }
     .stat-pill .label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .stat-pill:nth-child(1) .num { color: var(--violet); }
-    .stat-pill:nth-child(2) .num { color: var(--pink); }
-    .stat-pill:nth-child(3) .num { color: var(--yellow); }
+    .stat-pill:nth-child(1) .num { color: var(--green-light); }
+    .stat-pill:nth-child(2) .num { color: var(--yellow); }
+    .stat-pill:nth-child(3) .num { color: var(--yellow-bright); }
 
-    /* ── FEATURES ── */
     .features {
       position: relative; z-index: 5;
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -138,32 +129,28 @@
     }
     .feature-card {
       background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.07);
+      border: 1px solid rgba(74,222,128,0.1);
       border-radius: 16px; padding: 28px 24px;
       transition: border-color 0.2s, transform 0.2s;
     }
     .feature-card:hover {
-      border-color: rgba(168,85,247,0.4);
+      border-color: rgba(251,191,36,0.5);
       transform: translateY(-3px);
     }
-    .feature-icon {
-      font-size: 2rem; margin-bottom: 14px;
-    }
+    .feature-icon { font-size: 2rem; margin-bottom: 14px; }
     .feature-card h3 {
       font-family: 'Syne', sans-serif;
       font-size: 1rem; font-weight: 700; margin-bottom: 8px;
+      color: var(--yellow-bright);
     }
     .feature-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
 
-    /* ── BOOKING SECTION ── */
     .booking-section {
       position: relative; z-index: 5;
       max-width: 900px; margin: 0 auto;
       padding: 0 24px 80px;
     }
-    .booking-header {
-      text-align: center; margin-bottom: 32px;
-    }
+    .booking-header { text-align: center; margin-bottom: 32px; }
     .booking-header h2 {
       font-family: 'Syne', sans-serif;
       font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800;
@@ -171,16 +158,17 @@
     }
     .booking-header p { color: var(--muted); font-size: 0.95rem; }
     .booking-frame {
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(168,85,247,0.25);
-      box-shadow: 0 0 80px rgba(124,58,237,0.2);
+      border-radius: 20px; overflow: hidden;
+      border: 3px solid var(--yellow);
+      box-shadow: 0 0 60px rgba(251,191,36,0.6), 0 0 120px rgba(74,222,128,0.3);
+      animation: pulse-border 2.5s ease-in-out infinite;
     }
-    .booking-frame iframe {
-      width: 100%; height: 700px; border: none; display: block;
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 60px rgba(251,191,36,0.6), 0 0 120px rgba(74,222,128,0.3); }
+      50%       { box-shadow: 0 0 90px rgba(251,191,36,0.9), 0 0 160px rgba(74,222,128,0.5); }
     }
+    .booking-frame iframe { width: 100%; height: 700px; border: none; display: block; }
 
-    /* ── FOOTER ── */
     footer {
       position: relative; z-index: 5;
       text-align: center;
@@ -188,7 +176,7 @@
       border-top: 1px solid rgba(255,255,255,0.06);
       color: var(--muted); font-size: 0.82rem;
     }
-    footer a { color: var(--violet); text-decoration: none; }
+    footer a { color: var(--green-light); text-decoration: none; }
 
     @media (max-width: 600px) {
       nav { padding: 20px 20px; }
@@ -198,20 +186,17 @@
 </head>
 <body>
 
-  <!-- Background orbs -->
   <div class="orbs">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- Nav -->
   <nav>
     <div class="logo">KingCaller AI</div>
     <div class="nav-badge">✦ Live Booking</div>
   </nav>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="hero-eyebrow"><span>🤖</span> AI-Powered Appointment System</div>
     <h1>Convert More Leads<br><em>Without Hiring More Staff</em></h1>
@@ -221,7 +206,6 @@
     </a>
   </section>
 
-  <!-- Stats -->
   <div class="stats">
     <div class="stat-pill">
       <div class="num">24/7</div>
@@ -237,7 +221,6 @@
     </div>
   </div>
 
-  <!-- Features -->
   <div class="features">
     <div class="feature-card">
       <div class="feature-icon">⚡</div>
@@ -261,10 +244,9 @@
     </div>
   </div>
 
-  <!-- Booking widget -->
   <div class="booking-section">
     <div class="booking-header">
-      <h2>Ready to Scale? <em style="background:linear-gradient(90deg,#A855F7,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-style:normal;">Book Now</em></h2>
+      <h2>Ready to Scale? <em style="background:linear-gradient(90deg,#4ADE80,#FBBF24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-style:normal;">Book Now</em></h2>
       <p>Pick a time that works for you — takes less than 60 seconds.</p>
     </div>
     <div class="booking-frame">
@@ -276,7 +258,6 @@
     </div>
   </div>
 
-  <!-- Footer -->
   <footer>
     © 2026 <a href="https://consultation.kingcaller.ai/">KingCaller AI</a> · All rights reserved.
   </footer>
